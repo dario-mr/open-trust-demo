@@ -81,7 +81,7 @@ jobs:
       fail-fast: false
       matrix:
         variant: [clean, vulnerable]
-    uses: dario-mr/open-trust/.github/workflows/assess.yml@78d8ea61528412998fe48dbe3a3e35ffbec496da # v0.1.18
+    uses: dario-mr/open-trust/.github/workflows/assess.yml@b6f68aeb0e47051796fd42fa6c44725f7558f5ed # v0.1.19
     with:
       image-ref: ${{ needs.build.outputs[format('ref-{0}', matrix.variant)] }}
       # the artifact still carries the signed provenance bundle (and the tar, for offline buyers)
@@ -111,8 +111,8 @@ jobs:
           IMAGE: ${{ needs.build.outputs[format('ref-{0}', matrix.variant)] }}
         run: |
           set -euo pipefail
-          curl -fsSL -o otrust https://github.com/dario-mr/open-trust/releases/download/v0.1.18/otrust-linux-amd64
-          echo "c7196235a3388446ff5c17490562822023d9462e0859baedaedba8ba9c05d968  otrust" | sha256sum -c
+          curl -fsSL -o otrust https://github.com/dario-mr/open-trust/releases/download/v0.1.19/otrust-linux-amd64
+          echo "b2ccd417f3ae3f58f57fb93e15d6a98757efd053418d65b1ba458c9427137ac7  otrust" | sha256sum -c
           chmod +x otrust
           docker login ghcr.io -u "$ACTOR" --password-stdin <<<"$GH_TOKEN"
           for c in certificate*.sigstore.json; do ./otrust attach "$c" --image "$IMAGE"; done

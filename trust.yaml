@@ -2,9 +2,9 @@
 # at a pinned revision, assessing this repository's main branch on a GitHub-hosted runner.
 minTrustLevel: L1+isolated-assessor
 signers:
-  - name: Open Trust assessor (78d8ea61528412998fe48dbe3a3e35ffbec496da) for open-trust-demo
+  - name: Open Trust assessor (b6f68aeb0e47051796fd42fa6c44725f7558f5ed) for open-trust-demo
     issuer: https://token.actions.githubusercontent.com
     sourceRepo: https://github.com/dario-mr/open-trust-demo
     sourceRef: refs/heads/main
-    buildSigner: ^https://github\.com/dario-mr/open-trust/\.github/workflows/assess\.yml@78d8ea61528412998fe48dbe3a3e35ffbec496da$
+    buildSigner: ^https://github\.com/dario-mr/open-trust/\.github/workflows/assess\.yml@b6f68aeb0e47051796fd42fa6c44725f7558f5ed$
     requireHostedRunner: true
